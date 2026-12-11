@@ -1,0 +1,8 @@
+{
+  "Type": "L",
+  "Air temperature [K]": 298.1,
+  "Process temperature [K]": 308.2,
+  "Rotational speed [rpm]": 1500.0,
+  "Torque [Nm]": 42.0,
+  "Tool wear [min]": 10.0
+}
