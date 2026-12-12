@@ -84,3 +84,4 @@ def test_predict_batch(client):
     body = r.json()
     assert body["n"] == 2
     assert [p["signal"] for p in body["predictions"]] == [False, True]
+
