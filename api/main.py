@@ -64,10 +64,14 @@ def predict(row: TelemetryRow):
         raise HTTPException(status_code=422, detail=f"Ошибка пайплайна признаков: {exc}")
     rec = X.iloc[0].to_dict()
     try:
-        return service.predict(rec)
+        result = service.predict(rec)
+        logger.info(
+            "predict: p_failure=%.4f signal=%s model=%s",
+            result["p_failure"], result["signal"], result["model_name"],
+        )
+        return result
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
-
 
 @app.post("/predict/batch", response_model=BatchOut)
 def predict_batch(batch: TelemetryBatch):
@@ -77,4 +81,8 @@ def predict_batch(batch: TelemetryBatch):
     except Exception as exc:
         raise HTTPException(status_code=422, detail=f"Ошибка пайплайна признаков: {exc}")
     out = [service.predict(rec.to_dict()) for _, rec in X.iterrows()]
+    logger.info(
+        "predict/batch: n=%d signals=%d",
+        len(out), sum(1 for p in out if p["signal"]),
+    )
     return {"predictions": out, "n": len(out)}
